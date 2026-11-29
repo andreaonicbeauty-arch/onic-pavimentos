@@ -17,7 +17,7 @@ if (mobileDock) {
     <a href="index.html"${current('inicio')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Inicio</span></a>
     <a href="servicios.html"${current('servicios')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Servicios</span></a>
     <a href="proyectos.html"${current('proyectos')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6"/></svg><span>Obras</span></a>
-    <a href="contacto.html"${current('contacto')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM5 6l7 6 7-6"/></svg><span>Contacto</span></a>`;
+    <a href="contacto.html"${current('contacto')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM5 6l7 6 7-6"/></svg><span>Presupuesto</span></a>`;
 }
 
 if (header && menu) {
@@ -307,10 +307,18 @@ if (contactForm) {
     const tipo = clean('tipo', 80);
     const mensaje = String(data.get('mensaje') || '').trim().replace(/\r/g, '').slice(0, 1500);
     const subject = encodeURIComponent(`Solicitud web · ${tipo} · ${localidad}`);
-    const body = encodeURIComponent(
+    const message =
       `Nombre: ${nombre}\nTeléfono: ${telefono}\nEmail: ${email}\n` +
-      `Localidad: ${localidad}\nTipo: ${tipo}\n\n${mensaje}`
-    );
-    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+      `Localidad: ${localidad}\nTipo: ${tipo}\n\n${mensaje}`;
+    const body = encodeURIComponent(message);
+    const channel = event.submitter?.value || 'email';
+    const status = document.querySelector('#contact-status');
+    if (channel === 'whatsapp') {
+      window.open(`https://wa.me/${contactPhone}?text=${encodeURIComponent('Hola, quiero un presupuesto.\n\n' + message)}`, '_blank', 'noopener,noreferrer');
+      if (status) status.textContent = 'Mensaje preparado. Revísalo y envíalo desde WhatsApp. Si no se abre, permite la ventana emergente o utiliza el teléfono de contacto.';
+    } else {
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+      if (status) status.textContent = 'Correo preparado. Revísalo y envíalo desde tu aplicación de correo. También puedes contactar por WhatsApp o teléfono.';
+    }
   });
 }

@@ -38,3 +38,9 @@ El movimiento sigue el scroll sin bloquearlo; los botones permiten elegir una fa
 Se actualizan únicamente las imágenes visibles mediante IntersectionObserver y un único requestAnimationFrame por evento, sin bucle permanente. Las miniaturas y fotos secundarias se cargan de forma diferida. `responsive-images.js` asigna srcset y sizes a las galerías; las imágenes HTML también los incluyen. Las copias JPEG de 160, 640 y 960 píxeles están en `assets/responsive/`; los originales permanecen intactos. Al incorporar fotos nuevas deben generarse sus copias y actualizarse el mapa de dimensiones.
 
 Las nueve páginas tienen títulos y descripciones propios, canonical, datos de negocio GeneralContractor, entidad de página y migas de pan. Inicio y servicios incluyen un catálogo de los servicios que aparecen en el contenido. El sitemap conserva las URLs públicas y las fechas reales de modificación. No añadir reseñas, precios, direcciones ni garantías que no estén confirmados.
+
+## Servicios de invierno y primavera (2026-11-29)
+
+Las páginas reformas-banos-madrid.html, calefaccion-madrid.html y reformas-invierno-primavera-madrid.html amplían el catálogo con contenido local para Madrid y provincias cercanas. reformas-madrid.html se centra en interiores. Mantener las URLs anteriores de pavimentos, enlaces HTML, canonical, títulos propios, datos Service coherentes y sitemap. No prometer mínimos de precio ni ahorro energético fijo. La calefacción se presenta como mejora de radiadores y adaptación durante reformas; no se anuncia servicio técnico de calderas, certificaciones propias ni urgencias de gas.
+
+El formulario permite preparar un mensaje por WhatsApp o correo con el servicio preseleccionado. El visitante debe enviarlo desde su aplicación: la web no tiene un servidor que registre solicitudes. Las imágenes de interiores continúan siendo ilustraciones identificadas; la galería conserva exclusivamente las obras reales.
